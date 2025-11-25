@@ -1,0 +1,213 @@
+@import 'tailwindcss' important;
+
+@theme {
+  /* Base Colors */
+  --color-base-dark: #000000;
+  --color-base-white: #ffffff;
+
+  --color-sidebar-bg: #141414;
+  --color-sidebar-submenu-bg: #1a1d29;
+
+  /* Primary Theme Colors */
+  --color-primary: #1570ef;
+  --color-primary-hover: #175cd3;
+
+  /* Typography Colors */
+  --color-primary-font: #121926;
+  --color-secondary-font: #4b5565;
+  --color-tertiary-font: #9aa4b2;
+  --color-placeholder-font: #abb9c0;
+  --color-disable-font: #4b5565;
+
+  /* UI Colors */
+  --color-stroke: #d5d7da;
+  --color-border: #cbd5e1;
+  --color-disable-fill: #f3f6f8;
+  --color-background: #ebf0f5;
+  --color-card-background: #ffffff;
+  --color-table-background: #eef2f6;
+
+  /* Status Colors */
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-info: #06b6d4;
+  --color-warning: #f59e0b;
+
+  /* Icon Colors */
+  --color-icon-theme: #1570ef;
+  --color-icon-primary-font: #121926;
+  --color-icon-secondary-font: #4b5565;
+  --color-icon-disable: #4b5565;
+}
+
+html.dark {
+  /* Base Colors */
+  --color-base-dark: #ffffff;
+  --color-base-white: #141414;
+
+  /* Sidebar colors remain same as light mode (dark sidebar) */
+  /* --color-sidebar-bg: #001529; */
+  /* --color-sidebar-submenu-bg: #000c17; */
+
+  /* Primary Theme Colors */
+  --color-primary: #1668dc;
+  --color-primary-hover: #1554ad;
+
+  /* Typography Colors */
+  --color-primary-font: rgba(255, 255, 255, 0.85);
+  --color-secondary-font: rgba(255, 255, 255, 0.65);
+  --color-tertiary-font: rgba(255, 255, 255, 0.45);
+  --color-placeholder-font: rgba(255, 255, 255, 0.30);
+  --color-disable-font: rgba(255, 255, 255, 0.25);
+
+  /* UI Colors */
+  --color-stroke: #424242;
+  --color-border: #303030;
+  --color-disable-fill: rgba(255, 255, 255, 0.04);
+  --color-background: #000000;
+  --color-card-background: #141414;
+  --color-table-background: #1d1d1d;
+
+  /* Status Colors */
+  --color-success: #49aa19;
+  --color-danger: #a61d24;
+  --color-info: #177ddc;
+  --color-warning: #d89614;
+
+  /* Icon Colors */
+  --color-icon-theme: #1668dc;
+  --color-icon-primary-font: rgba(255, 255, 255, 0.85);
+  --color-icon-secondary-font: rgba(255, 255, 255, 0.65);
+  --color-icon-disable: rgba(255, 255, 255, 0.25);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af transparent;
+}
+
+html body {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-primary-font);
+  font-size: 14px;
+  background-color: var(--color-background);
+  font-weight: 500;
+  font-display: swap;
+
+}
+
+.ant-form-item-label {
+  font-weight: 500 !important;
+}
+
+.ant-table-body,
+.ant-table-content {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af transparent;
+  scrollbar-gutter: stable;
+}
+
+/* Layout content scrollbar */
+.layout-content-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af transparent;
+}
+
+.AkkGlobal-sidebar .ant-menu-item,
+.ant-menu-item-selected {
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Gradient Primary Buttons - Enhanced Aesthetic */
+.ant-btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(21, 120, 190, 0.2), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+  transition: left 0.5s ease;
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%) !important;
+  box-shadow: 0 6px 20px rgba(21, 120, 190, 0.35), 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ant-btn-primary:hover::before {
+  left: 100%;
+}
+
+.ant-btn-primary:active {
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary-hover) 100%) !important;
+  box-shadow: 0 2px 8px rgba(21, 120, 190, 0.25), 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ant-btn-primary[disabled] {
+  background: linear-gradient(135deg, rgba(21, 120, 190, 0.5) 0%, rgba(17, 153, 221, 0.5) 100%) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: not-allowed !important;
+}
+
+.ant-btn-primary[disabled]::before {
+  display: none;
+}
+
+/* Smooth transitions for all interactive elements */
+.ant-btn,
+.ant-input,
+.ant-select-selector,
+.ant-tag {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Gradient for selected sidebar menu items */
+/* Base style for all menu items to prevent layout shift */
+.sidebar-menu .ant-menu-item {
+  margin: 4px 8px !important;
+  width: calc(100% - 16px) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Gradient for selected sidebar menu items */
+.sidebar-menu .ant-menu-item-selected {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%) !important;
+  color: #ffffff !important;
+  transform: translateX(1px);
+}
+
+/* View Transitions for Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.dark::view-transition-old(root) {
+  z-index: 9999;
+}
+
+.dark::view-transition-new(root) {
+  z-index: 1;
+}
